@@ -311,7 +311,7 @@ async function doSearch() {
     } else if (searchForm.declarationNo) {
       res = await traceApi.byDeclarationNo(searchForm.declarationNo);
     } else if (searchForm.receiptNo) {
-      res = await traceApi.byReceiptId(searchForm.receiptNo);
+      res = await traceApi.byReceiptNo(searchForm.receiptNo);
     } else if (orderId) {
       res = await traceApi.byOrderId(orderId as string);
     } else if (declarationId) {

@@ -16,6 +16,9 @@ export const traceApi = {
   byReceiptId(receiptId: string) {
     return request.get(`/api/trace/receipt/${receiptId}`);
   },
+  byReceiptNo(receiptNo: string) {
+    return request.get(`/api/trace/receipt-no/${receiptNo}`);
+  },
   bySku(sku: string) {
     return request.get(`/api/trace/sku/${sku}`);
   },

@@ -57,6 +57,16 @@ export class TraceService {
     return this.buildTraceChain(order);
   }
 
+  async traceByReceiptNo(receiptNo: string) {
+    const receipt = await this.receiptService.findByReceiptNo(receiptNo);
+    if (!receipt) {
+      throw new NotFoundException(`回执不存在: ${receiptNo}`);
+    }
+    const declaration = await this.declarationService.findOne(receipt.declarationId);
+    const order = await this.orderService.findOne(declaration.orderId);
+    return this.buildTraceChain(order);
+  }
+
   async traceBySku(sku: string) {
     const classifications = await this.classificationService.findBySkuList([sku]);
     return {

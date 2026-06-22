@@ -37,6 +37,12 @@ export class TraceController {
     return this.traceService.traceByReceiptId(receiptId);
   }
 
+  @Get('receipt-no/:receiptNo')
+  @ApiOperation({ summary: '根据回执号追溯完整链路' })
+  async traceByReceiptNo(@Param('receiptNo') receiptNo: string) {
+    return this.traceService.traceByReceiptNo(receiptNo);
+  }
+
   @Get('sku/:sku')
   @ApiOperation({ summary: '根据商品SKU追溯归类和申报历史' })
   async traceBySku(@Param('sku') sku: string) {

@@ -262,7 +262,7 @@ async function doRedeclare() {
 }
 
 function goTrace(row: Declaration) {
-  router.push({ path: '/trace', query: { declarationId: row.id });
+  router.push({ path: '/trace', query: { declarationId: row.id } });
 }
 
 onMounted(loadData);
